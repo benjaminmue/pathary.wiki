@@ -215,41 +215,41 @@ class TmdbClient
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                          TMDB API                                │
-│                  api.themoviedb.org/3                            │
+│                          TMDB API                               │
+│                  api.themoviedb.org/3                           │
 └────────────────────────────┬────────────────────────────────────┘
                              │
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                      TmdbClient                                  │
-│              src/Api/Tmdb/TmdbClient.php                         │
+│                      TmdbClient                                 │
+│              src/Api/Tmdb/TmdbClient.php                        │
 └────────────────────────────┬────────────────────────────────────┘
                              │
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                       TmdbApi                                    │
-│               src/Api/Tmdb/TmdbApi.php                           │
-│                                                                  │
+│                       TmdbApi                                   │
+│               src/Api/Tmdb/TmdbApi.php                          │
+│                                                                 │
 │   searchMovies()  getMovie()  getPerson()  getCredits()         │
 └────────────────────────────┬────────────────────────────────────┘
                              │
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                   Service Layer                                  │
-│                                                                  │
-│   SyncMovie    MovieApi    GroupMovieService                     │
+│                   Service Layer                                 │
+│                                                                 │
+│   SyncMovie    MovieApi    GroupMovieService                    │
 └────────────────────────────┬────────────────────────────────────┘
                              │
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                  MovieRepository                                 │
-│          src/Domain/Movie/MovieRepository.php                    │
+│                  MovieRepository                                │
+│          src/Domain/Movie/MovieRepository.php                   │
 └────────────────────────────┬────────────────────────────────────┘
                              │
                              ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                      Database                                    │
-│              movie, movie_genre, movie_cast, etc.                │
+│                      Database                                   │
+│              movie, movie_genre, movie_cast, etc.               │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
