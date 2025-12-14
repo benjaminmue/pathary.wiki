@@ -32,35 +32,35 @@ Pathary is a self-hosted movie tracking application for friend groups. Rate movi
 └─────────────────────────┬───────────────────────────────────┘
                           │
 ┌─────────────────────────▼───────────────────────────────────┐
-│                    Pathary Container                         │
+│                    Pathary Container                        │
 │  ┌─────────────────────────────────────────────────────┐    │
-│  │              public/index.php                        │    │
-│  │                 (Entry Point)                        │    │
+│  │              public/index.php                        │   │
+│  │                 (Entry Point)                        │   │
 │  └─────────────────────┬───────────────────────────────┘    │
-│                        │                                     │
+│                        │                                    │
 │  ┌─────────────────────▼───────────────────────────────┐    │
-│  │            FastRoute Dispatcher                      │    │
-│  │           settings/routes.php                        │    │
+│  │            FastRoute Dispatcher                      │   │
+│  │           settings/routes.php                        │   │
 │  └─────────────────────┬───────────────────────────────┘    │
-│                        │                                     │
+│                        │                                    │
 │  ┌─────────────────────▼───────────────────────────────┐    │
-│  │              Middleware Chain                        │    │
-│  │    (Auth, Session, Authorization checks)             │    │
+│  │              Middleware Chain                        │   │
+│  │    (Auth, Session, Authorization checks)             │   │
 │  └─────────────────────┬───────────────────────────────┘    │
-│                        │                                     │
+│                        │                                    │
 │  ┌─────────────────────▼───────────────────────────────┐    │
-│  │           Controllers (Web & API)                    │    │
-│  │      src/HttpController/{Web,Api}/*.php              │    │
+│  │           Controllers (Web & API)                    │   │
+│  │      src/HttpController/{Web,Api}/*.php              │   │
 │  └─────────────────────┬───────────────────────────────┘    │
-│                        │                                     │
+│                        │                                    │
 │  ┌─────────────────────▼───────────────────────────────┐    │
-│  │         Services & Domain Logic                      │    │
-│  │   src/Service/*.php  src/Domain/*/*.php              │    │
+│  │         Services & Domain Logic                      │   │
+│  │   src/Service/*.php  src/Domain/*/*.php              │   │
 │  └─────────────────────┬───────────────────────────────┘    │
-│                        │                                     │
+│                        │                                    │
 │  ┌─────────────────────▼───────────────────────────────┐    │
-│  │              Twig Templates                          │    │
-│  │             templates/*.twig                         │    │
+│  │              Twig Templates                          │   │
+│  │             templates/*.twig                         │   │
 │  └─────────────────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────┘
                           │
