@@ -21,25 +21,40 @@ git clone https://github.com/benjaminmue/pathary.git
 cd pathary
 ```
 
-### 2. Create Environment File
+### 2. Create Local Environment File
+
+**IMPORTANT**: For local development, use `.env.local` instead of modifying `.env`:
 
 ```bash
-cp .env.example .env
+cat > .env.local << 'EOF'
+TMDB_API_KEY=your_actual_key_here
+HTTP_PORT=80
+APPLICATION_URL=http://localhost
+EOF
 ```
 
-Edit `.env` and set your TMDB API key:
-
-```env
-TMDB_API_KEY=your_api_key_here
-```
+**Why `.env.local`?**
+- `.env.local` is in `.gitignore` and will never be committed
+- Keeps your API keys and local config safe from accidental commits
+- `.env` remains as the example/template file
 
 ### 3. Start the Application
 
+For local development with MySQL:
+
 ```bash
-docker compose up -d
+docker compose --env-file .env.local \
+  -f docker-compose.yml \
+  -f docker-compose.development.yml \
+  -f docker-compose.mysql.yml \
+  up -d
 ```
 
-The application will be available at `http://localhost:80`.
+For production deployment, use your deployment-specific env file or environment variables.
+
+The application will be available at **`http://localhost/`** (port 80).
+
+**Port Note**: The app must be reachable on port 80 for proper routing. The docker-compose configuration maps host port 80 to container port 8080.
 
 ### 4. First User Creation
 
@@ -180,11 +195,17 @@ Or set matching `USER_ID`/`GROUP_ID` in your compose file.
 
 ### Port Already in Use
 
-Change the port mapping:
+If port 80 is already in use on your host, you can map to a different host port:
+
 ```yaml
 ports:
-  - "8080:80"  # Use port 8080 instead
+  - "8080:8080"  # Use port 8080 on host
+environment:
+  - HTTP_PORT=8080
+  - APPLICATION_URL=http://localhost:8080
 ```
+
+**Important**: Update `APPLICATION_URL` to match your chosen port to ensure internal redirects work correctly.
 
 ## Next Steps
 

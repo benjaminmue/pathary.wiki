@@ -145,26 +145,53 @@ $this->dbConnection->fetchAssociative(
 );
 ```
 
-## Two-Factor Authentication (TOTP)
+## Two-Factor Authentication (2FA)
 
-Pathary supports TOTP-based 2FA.
+Pathary provides comprehensive 2FA with TOTP, recovery codes, and trusted device support.
+
+### Overview
+
+The 2FA system includes:
+- **TOTP Authentication** - Compatible with authenticator apps
+- **Recovery Codes** - 10 single-use backup codes
+- **Trusted Devices** - Skip 2FA for 30 days on trusted devices
+- **Security Audit Log** - Track all security events
+
+For complete 2FA documentation, see:
+- [Two-Factor Authentication](Two-Factor-Authentication) - Detailed guide to all 2FA features
 
 ### Enable 2FA
 
+Users can enable 2FA from their security settings:
+
 ```
-POST /settings/account/security/create-totp-uri
-POST /settings/account/security/enable-totp
+Profile → Security Tab → Enable 2FA
+```
+
+**Routes**:
+```
+POST /profile/security/totp/enable      # Generate QR code
+POST /profile/security/totp/verify      # Verify and save TOTP
+POST /profile/security/totp/disable     # Disable 2FA
 ```
 
 ### Login with 2FA
 
-When TOTP is enabled, login requires a 6-digit code:
+When 2FA is enabled, users must provide either:
+1. A 6-digit code from their authenticator app, OR
+2. A recovery code
+
+**Optional**: Users can check "Trust this device" to skip 2FA for 30 days.
+
+**File**: `src/Domain/User/Service/Authentication.php:findUserAndVerifyAuthentication()`
 
 ```php
 public function findUserAndVerifyAuthentication(
     string $email,
     string $password,
     ?int $userTotpCode = null,
+    ?string $recoveryCode = null,
+    ?string $deviceToken = null,
 ) : UserEntity {
     // Verify password first
     $user = $this->repository->findUserByEmail($email);
@@ -172,14 +199,33 @@ public function findUserAndVerifyAuthentication(
         throw InvalidPassword::create();
     }
 
+    // Check if device is trusted
+    if ($deviceToken !== null) {
+        if ($this->trustedDeviceService->isDeviceTrusted($user->getId(), $deviceToken)) {
+            return $user;  // Skip 2FA
+        }
+    }
+
     // Check if TOTP is required
     $totpUri = $this->userApi->findTotpUri($user->getId());
     if ($totpUri !== null) {
-        if ($userTotpCode === null) {
+        // Require either TOTP code or recovery code
+        if ($userTotpCode === null && $recoveryCode === null) {
             throw MissingTotpCode::create();
         }
-        if ($this->twoFactorAuthenticationApi->verifyTotpUri($user->getId(), $userTotpCode) === false) {
-            throw InvalidTotpCode::create();
+
+        // Verify TOTP code
+        if ($userTotpCode !== null) {
+            if ($this->twoFactorAuthenticationApi->verifyTotpUri($user->getId(), $userTotpCode) === false) {
+                throw InvalidTotpCode::create();
+            }
+        }
+
+        // Verify recovery code
+        if ($recoveryCode !== null) {
+            if ($this->recoveryCodeService->verifyAndConsumeCode($user->getId(), $recoveryCode) === false) {
+                throw InvalidRecoveryCode::create();
+            }
         }
     }
 
@@ -286,9 +332,11 @@ $securityHeaders = [
 
 ## Related Pages
 
-- [Routing and Controllers](Routing-and-Controllers)] - Route authentication middleware
-- [Database](Database)] - Token storage schema
-- [Deployment](Deployment)] - Reverse proxy configuration
+- [Two-Factor Authentication](Two-Factor-Authentication) - Comprehensive 2FA guide
+- [Password Policy and Security](Password-Policy-and-Security) - Password requirements
+- [Routing and Controllers](Routing-and-Controllers) - Route authentication middleware
+- [Database](Database) - Token storage schema
+- [Deployment](Deployment) - Reverse proxy configuration
 
 ---
 

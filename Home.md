@@ -22,6 +22,9 @@ Pathary is a self-hosted movie tracking application for friend groups. Rate movi
 | **Import/Export** | Sync with Trakt, Letterboxd, Plex, Jellyfin |
 | **Profile Images** | Customize your user profile |
 | **Dark Mode** | Built-in dark theme support |
+| **Two-Factor Authentication** | Secure your account with TOTP, recovery codes, and trusted devices |
+| **Password Policy** | Enforced strong password requirements for security |
+| **Security Audit Log** | Track all security events and login activity |
 
 ## Architecture Overview
 
@@ -73,27 +76,31 @@ Pathary is a self-hosted movie tracking application for friend groups. Rate movi
 ## Wiki Navigation
 
 ### Getting Started
-- [Getting Started](Getting-Started)] - Installation and first run
+- [Getting Started](Getting-Started) - Installation and first run
 
 ### Architecture & Code
-- [Architecture](Architecture)] - System design and folder structure
-- [Routing and Controllers](Routing-and-Controllers)] - Request handling
-- [Authentication and Sessions](Authentication-and-Sessions)] - Login and security
+- [Architecture](Architecture) - System design and folder structure
+- [Routing and Controllers](Routing-and-Controllers) - Request handling
+
+### Security
+- [Authentication and Sessions](Authentication-and-Sessions) - Login and session management
+- [Two-Factor Authentication](Two-Factor-Authentication) - TOTP, recovery codes, and trusted devices
+- [Password Policy and Security](Password-Policy-and-Security) - Password requirements and best practices
 
 ### Data Layer
-- [Database](Database)] - Tables, relationships, and queries
-- [Migrations](Migrations)] - Schema management with Phinx
+- [Database](Database) - Tables, relationships, and queries
+- [Migrations](Migrations) - Schema management with Phinx
 
 ### Features
-- [Movies and TMDB](Movies-and-TMDB)] - Movie search and data sync
-- [Ratings and Comments](Ratings-and-Comments)] - The popcorn rating system
+- [Movies and TMDB](Movies-and-TMDB) - Movie search and data sync
+- [Ratings and Comments](Ratings-and-Comments) - The popcorn rating system
 
 ### Frontend
-- [Frontend and UI](Frontend-and-UI)] - Templates, CSS, and JavaScript
+- [Frontend and UI](Frontend-and-UI) - Templates, CSS, and JavaScript
 
 ### Operations
-- [Deployment](Deployment)] - Docker, reverse proxy, and production setup
-- [Logging and Troubleshooting](Logging-and-Troubleshooting)] - Debugging issues
+- [Deployment](Deployment) - Docker, reverse proxy, and production setup
+- [Logging and Troubleshooting](Logging-and-Troubleshooting) - Debugging issues
 
 ---
 

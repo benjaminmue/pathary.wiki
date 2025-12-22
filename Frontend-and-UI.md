@@ -42,13 +42,15 @@ templates/
 
 **File**: `templates/base.html.twig`
 
+All pages use a flexbox sticky footer pattern with consistent bottom spacing:
+
 ```twig
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html data-bs-theme="{{ theme }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Pathary{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Pathary{% endblock %} | {{ applicationName }}</title>
 
     <!-- Bootstrap CSS -->
     <link href="/css/bootstrap.min.css" rel="stylesheet">
@@ -56,12 +58,16 @@ templates/
 
     {% block styles %}{% endblock %}
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     {% block navbar %}{% endblock %}
 
-    <main class="container py-4">
-        {% block content %}{% endblock %}
-    </main>
+    <div class="flex-grow-1 pb-4">
+        {% block body %}{% endblock %}
+    </div>
+
+    {% if showFooter is not defined or showFooter %}
+        {% include 'partials/footer.twig' %}
+    {% endif %}
 
     <!-- Bootstrap JS -->
     <script src="/js/bootstrap.bundle.min.js"></script>
@@ -70,13 +76,57 @@ templates/
 </html>
 ```
 
+### Layout Features
+
+- **Sticky Footer**: Uses `min-vh-100` + `flex-column` + `flex-grow-1` pattern
+- **Bottom Spacing**: `pb-4` class on main content wrapper (24px padding)
+- **Conditional Footer**: Footer can be hidden via `showFooter` variable (e.g., on login page)
+- **Dynamic Theme**: Theme is controlled via `{{ theme }}` variable
+
+## Footer Navigation
+
+**File**: `templates/partials/footer.twig`
+
+A sticky footer is included on all pages (except login) with links to project resources:
+
+```twig
+<footer class="footer mt-auto py-3 bg-body-tertiary border-top">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center gap-3 small">
+            <a href="https://github.com/benjaminmue/pathary" target="_blank" rel="noopener noreferrer"
+               class="text-body-secondary text-decoration-none">
+                <i class="bi bi-github me-1"></i>GitHub
+            </a>
+            <a href="https://github.com/benjaminmue/pathary/wiki" target="_blank" rel="noopener noreferrer"
+               class="text-body-secondary text-decoration-none">
+                <i class="bi bi-book me-1"></i>Wiki
+            </a>
+            <a href="https://github.com/benjaminmue/pathary/issues/new" target="_blank" rel="noopener noreferrer"
+               class="text-body-secondary text-decoration-none">
+                <i class="bi bi-bug me-1"></i>Report Issue
+            </a>
+        </div>
+    </div>
+</footer>
+```
+
+### Footer Features
+
+- **Sticky Positioning**: Uses `mt-auto` with flexbox container
+- **Responsive Design**: `flex-wrap` ensures links stack on mobile
+- **External Link Safety**: `rel="noopener noreferrer"` for security
+- **Bootstrap Icons**: Prefixes each link with an icon
+- **Conditional Display**: Hidden on login page via `showFooter` variable
+
 ## Dark Mode
 
-Pathary uses Bootstrap 5's built-in dark mode with `data-bs-theme="dark"`:
+Pathary uses Bootstrap 5's built-in dark mode with `data-bs-theme` attribute:
 
 ```html
 <html data-bs-theme="dark">
 ```
+
+The theme can be dynamically set per-user or globally.
 
 ### Custom Colors
 
@@ -335,13 +385,59 @@ Bootstrap breakpoints are used throughout:
 
 ## Icons
 
-Bootstrap Icons are used via CSS classes:
+Bootstrap Icons (version 1.10.2) are used throughout the application via CSS classes.
+
+**File**: `public/css/bootstrap-icons-1.10.2.css`
+
+### Common Icons
+
+| Icon Class | Unicode | Usage |
+|------------|---------|-------|
+| `bi-calendar-event` | \f1d5 | Date picker, watch dates |
+| `bi-geo-alt` | \f3f2 | Location picker |
+| `bi-trash` | \f5de | Delete actions |
+| `bi-search` | \f52a | Search functionality |
+| `bi-github` | \f3ed | GitHub links in footer |
+| `bi-book` | \f2ff | Wiki documentation links |
+| `bi-bug` | \f337 | Issue reporting |
+
+### Security Page Icons
+
+| Icon Class | Unicode | Usage |
+|------------|---------|-------|
+| `bi-key` | \f474 | Password management |
+| `bi-lock-fill` | \f4aa | 2FA enabled |
+| `bi-unlock-fill` | \f686 | 2FA disabled |
+| `bi-life-preserver` | \f49b | Recovery codes |
+| `bi-laptop` | \f484 | Trusted devices |
+| `bi-activity` | \f200 | Security audit log |
+
+### Profile Page Icons
+
+| Icon Class | Unicode | Usage |
+|------------|---------|-------|
+| `bi-person-circle` | \f4da | Profile photo |
+| `bi-person-badge` | \f4cc | Display name |
+| `bi-envelope` | \f32f | Email address |
+| `bi-shield-lock` | \f52f | Security settings tab |
+| `bi-box-arrow-right` | \f2e5 | Sign out |
+
+### Usage Example
 
 ```html
-<i class="bi bi-calendar-event"></i>  <!-- Calendar -->
-<i class="bi bi-geo-alt"></i>          <!-- Location pin -->
-<i class="bi bi-trash"></i>            <!-- Delete -->
-<i class="bi bi-search"></i>           <!-- Search -->
+<!-- Basic icon -->
+<i class="bi bi-calendar-event"></i>
+
+<!-- Icon with margin -->
+<i class="bi bi-github me-1"></i>GitHub
+
+<!-- Icon in button -->
+<button class="btn btn-primary">
+    <i class="bi bi-search me-2"></i>Search Movies
+</button>
+
+<!-- Icon with color -->
+<i class="bi bi-lock-fill text-success"></i> 2FA Enabled
 ```
 
 ## Related Pages
