@@ -20,9 +20,9 @@ This page documents the GitHub Issue label taxonomy for Pathary.
 
 Choose exactly one:
 
-- <kbd>bug</kbd> - Something isn't working correctly
-- <kbd>enhancement</kbd> - New feature or request
-- <kbd>documentation</kbd> - Improvements or additions to documentation
+- [bug](https://github.com/benjaminmue/pathary/labels/bug) - Something isn't working correctly
+- [enhancement](https://github.com/benjaminmue/pathary/labels/enhancement) - New feature or request
+- [documentation](https://github.com/benjaminmue/pathary/labels/documentation) - Improvements or additions to documentation
 - <kbd>security</kbd> - Security issues or implementations
 - <kbd>performance</kbd> - Performance optimization issues
 - <kbd>refactor</kbd> - Code quality improvements without new features
