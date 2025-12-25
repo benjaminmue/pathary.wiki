@@ -32,7 +32,7 @@ Choose exactly one:
 
 Choose exactly one:
 
-- <kbd>priority-p0</kbd> - Critical/Blocker - Must be fixed immediately
+- ![priority-p0](priority-p0.svg) - Critical/Blocker - Must be fixed immediately
 - <kbd>priority-p1</kbd> - High priority - Should be addressed soon
 - <kbd>priority-p2</kbd> - Medium priority - Normal timeline
 - <kbd>priority-p3</kbd> - Low priority - Nice to have
