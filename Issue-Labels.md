@@ -20,54 +20,54 @@ This page documents the GitHub Issue label taxonomy for Pathary.
 
 Choose exactly one:
 
-- [bug](https://github.com/benjaminmue/pathary/labels/bug) - Something isn't working correctly
-- [enhancement](https://github.com/benjaminmue/pathary/labels/enhancement) - New feature or request
-- [documentation](https://github.com/benjaminmue/pathary/labels/documentation) - Improvements or additions to documentation
-- <kbd>security</kbd> - Security issues or implementations
-- <kbd>performance</kbd> - Performance optimization issues
-- <kbd>refactor</kbd> - Code quality improvements without new features
-- <kbd>chore</kbd> - Maintenance tasks (dependencies, tooling, CI)
+- ![bug](bug.svg) - Something isn't working correctly
+- ![enhancement](enhancement.svg) - New feature or request
+- ![documentation](documentation.svg) - Improvements or additions to documentation
+- ![security](security.svg) - Security issues or implementations
+- ![performance](performance.svg) - Performance optimization issues
+- ![refactor](refactor.svg) - Code quality improvements without new features
+- ![chore](chore.svg) - Maintenance tasks (dependencies, tooling, CI)
 
 ### Priority Labels
 
 Choose exactly one:
 
 - ![priority-p0](priority-p0.svg) - Critical/Blocker - Must be fixed immediately
-- <kbd>priority-p1</kbd> - High priority - Should be addressed soon
-- <kbd>priority-p2</kbd> - Medium priority - Normal timeline
-- <kbd>priority-p3</kbd> - Low priority - Nice to have
+- ![priority-p1](priority-p1.svg) - High priority - Should be addressed soon
+- ![priority-p2](priority-p2.svg) - Medium priority - Normal timeline
+- ![priority-p3](priority-p3.svg) - Low priority - Nice to have
 
 ### Area Labels
 
 Choose one or more:
 
-- <kbd>area-auth</kbd> - Authentication & user management
-- <kbd>area-2fa</kbd> - Two-factor authentication
-- <kbd>area-email</kbd> - Email functionality (SMTP, OAuth, notifications)
-- <kbd>area-admin</kbd> - Admin panel & server management
-- <kbd>area-ui</kbd> - User interface & frontend
-- <kbd>area-movies</kbd> - Movie tracking & ratings
-- <kbd>area-tmdb</kbd> - TMDB API integration
-- <kbd>area-database</kbd> - Database schema & migrations
-- <kbd>area-docker</kbd> - Docker & containerization
-- <kbd>area-api</kbd> - API endpoints & integrations
+- ![area-auth](area-auth.svg) - Authentication & user management
+- ![area-2fa](area-2fa.svg) - Two-factor authentication
+- ![area-email](area-email.svg) - Email functionality (SMTP, OAuth, notifications)
+- ![area-admin](area-admin.svg) - Admin panel & server management
+- ![area-ui](area-ui.svg) - User interface & frontend
+- ![area-movies](area-movies.svg) - Movie tracking & ratings
+- ![area-tmdb](area-tmdb.svg) - TMDB API integration
+- ![area-database](area-database.svg) - Database schema & migrations
+- ![area-docker](area-docker.svg) - Docker & containerization
+- ![area-api](area-api.svg) - API endpoints & integrations
 
 ### Status Labels (Optional)
 
-- <kbd>status-triage</kbd> - Needs initial review and categorization
-- <kbd>status-ready</kbd> - Ready for development
-- <kbd>status-in-progress</kbd> - Currently being worked on
-- <kbd>status-blocked</kbd> - Blocked by dependencies or external factors
-- <kbd>status-needs-info</kbd> - Waiting for more information from reporter
+- ![status-triage](status-triage.svg) - Needs initial review and categorization
+- ![status-ready](status-ready.svg) - Ready for development
+- ![status-in-progress](status-in-progress.svg) - Currently being worked on
+- ![status-blocked](status-blocked.svg) - Blocked by dependencies or external factors
+- ![status-needs-info](status-needs-info.svg) - Waiting for more information from reporter
 
 ### Community & Generic Labels
 
-- <kbd>good first issue</kbd> - Good for newcomers
-- <kbd>help wanted</kbd> - Extra attention is needed
-- <kbd>duplicate</kbd> - This issue or pull request already exists
-- <kbd>invalid</kbd> - This doesn't seem right
-- <kbd>question</kbd> - Further information is requested
-- <kbd>wontfix</kbd> - This will not be worked on
+- ![good first issue](good%20first%20issue.svg) - Good for newcomers
+- ![help wanted](help%20wanted.svg) - Extra attention is needed
+- ![duplicate](duplicate.svg) - This issue or pull request already exists
+- ![invalid](invalid.svg) - This doesn't seem right
+- ![question](question.svg) - Further information is requested
+- ![wontfix](wontfix.svg) - This will not be worked on
 
 ## Triage Checklist
 
@@ -84,26 +84,26 @@ When creating or triaging an issue:
 
 **Issue**: "XSS vulnerability in user profile form"
 
-**Labels**: <kbd>security</kbd>, <kbd>priority-p0</kbd>, <kbd>area-ui</kbd>, <kbd>area-auth</kbd>, <kbd>status-triage</kbd>
+**Labels**: ![security](security.svg), ![priority-p0](priority-p0.svg), ![area-ui](area-ui.svg), ![area-auth](area-auth.svg), ![status-triage](status-triage.svg)
 
 ### Feature Request
 
 **Issue**: "Add email notifications for new ratings"
 
-**Labels**: <kbd>enhancement</kbd>, <kbd>priority-p2</kbd>, <kbd>area-email</kbd>, <kbd>area-movies</kbd>, <kbd>status-triage</kbd>
+**Labels**: ![enhancement](enhancement.svg), ![priority-p2](priority-p2.svg), ![area-email](area-email.svg), ![area-movies](area-movies.svg), ![status-triage](status-triage.svg)
 
 ### Performance Issue
 
 **Issue**: "Movie list page loads slowly with 1000+ movies"
 
-**Labels**: <kbd>performance</kbd>, <kbd>priority-p1</kbd>, <kbd>area-movies</kbd>, <kbd>area-database</kbd>, <kbd>status-ready</kbd>
+**Labels**: ![performance](performance.svg), ![priority-p1](priority-p1.svg), ![area-movies](area-movies.svg), ![area-database](area-database.svg), ![status-ready](status-ready.svg)
 
 ### Documentation Update
 
 **Issue**: "Add OAuth setup instructions to wiki"
 
-**Labels**: <kbd>documentation</kbd>, <kbd>priority-p2</kbd>, <kbd>area-email</kbd>, <kbd>status-triage</kbd>
+**Labels**: ![documentation](documentation.svg), ![priority-p2](priority-p2.svg), ![area-email](area-email.svg), ![status-triage](status-triage.svg)
 
 ## Questions?
 
-If unsure which labels to apply, add <kbd>status-triage</kbd> and a maintainer will review during triage.
+If unsure which labels to apply, add ![status-triage](status-triage.svg) and a maintainer will review during triage.
