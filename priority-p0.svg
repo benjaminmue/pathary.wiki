@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="87" height="23" viewBox="0 0 87 23" role="img" aria-label="priority-p0">
   <title>priority-p0</title>
-  <rect y="5" width="87" height="18" rx="9" fill="#b60205"/>
-  <text x="43.5" y="18.5" 
-        text-anchor="middle" 
-        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" 
-        font-size="12" 
-        font-weight="600"
-        fill="#ffffff">priority-p0</text>
+  <g>
+    <!-- Background with semi-transparent color (GitHub style) -->
+    <rect y="5" width="87" height="18" rx="999" fill="rgba(182,2,5,0.18)"/>
+    <!-- Border with 30% opacity -->
+    <rect y="5" width="87" height="18" rx="999" fill="none" stroke="rgba(254,155,156,0.3)" stroke-width="1"/>
+  </g>
+  <g>
+    <!-- Text -->
+    <text x="43.5" y="18.5"
+          text-anchor="middle"
+          font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
+          font-size="12"
+          font-weight="600"
+          fill="rgb(254,155,156)">priority-p0</text>
+  </g>
 </svg>
