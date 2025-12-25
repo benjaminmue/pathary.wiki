@@ -14,19 +14,61 @@ Labels exist to improve:
 > **Note**: Colors are synced to GitHub labels. Each label group uses a consistent color scheme for easy visual identification.
 
 ### Type Labels
-<span style="background-color: #d73a4a; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">bug</span> <span style="background-color: #0e8a16; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">enhancement</span> <span style="background-color: #0075ca; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">documentation</span> <span style="background-color: #d93f0b; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">security</span> <span style="background-color: #1d76db; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">performance</span> <span style="background-color: #ededed; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px; border: 1px solid #ccc;">refactor</span> <span style="background-color: #fef2c0; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">chore</span>
+
+| Label | Color | Description |
+|-------|-------|-------------|
+| ![bug](https://img.shields.io/badge/bug-d73a4a?style=flat-square) | `#d73a4a` | Something isn't working |
+| ![enhancement](https://img.shields.io/badge/enhancement-0e8a16?style=flat-square) | `#0e8a16` | New feature or request |
+| ![documentation](https://img.shields.io/badge/documentation-0075ca?style=flat-square) | `#0075ca` | Improvements or additions to documentation |
+| ![security](https://img.shields.io/badge/security-d93f0b?style=flat-square) | `#d93f0b` | Security issues or implementations |
+| ![performance](https://img.shields.io/badge/performance-1d76db?style=flat-square) | `#1d76db` | Performance optimization issues |
+| ![refactor](https://img.shields.io/badge/refactor-ededed?style=flat-square) | `#ededed` | Code quality improvements |
+| ![chore](https://img.shields.io/badge/chore-fef2c0?style=flat-square) | `#fef2c0` | Maintenance tasks |
 
 ### Priority Labels
-<span style="background-color: #b60205; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">priority-p0</span> <span style="background-color: #d93f0b; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">priority-p1</span> <span style="background-color: #fbca04; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">priority-p2</span> <span style="background-color: #fef2c0; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">priority-p3</span>
+
+| Label | Color | Description |
+|-------|-------|-------------|
+| ![priority-p0](https://img.shields.io/badge/priority--p0-b60205?style=flat-square) | `#b60205` | Critical/Blocker |
+| ![priority-p1](https://img.shields.io/badge/priority--p1-d93f0b?style=flat-square) | `#d93f0b` | High priority |
+| ![priority-p2](https://img.shields.io/badge/priority--p2-fbca04?style=flat-square) | `#fbca04` | Medium priority |
+| ![priority-p3](https://img.shields.io/badge/priority--p3-fef2c0?style=flat-square) | `#fef2c0` | Low priority |
 
 ### Status Labels
-<span style="background-color: #ededed; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px; border: 1px solid #ccc;">status-triage</span> <span style="background-color: #0e8a16; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">status-ready</span> <span style="background-color: #1d76db; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">status-in-progress</span> <span style="background-color: #d93f0b; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">status-blocked</span> <span style="background-color: #d876e3; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">status-needs-info</span>
+
+| Label | Color | Description |
+|-------|-------|-------------|
+| ![status-triage](https://img.shields.io/badge/status--triage-ededed?style=flat-square) | `#ededed` | Needs initial review |
+| ![status-ready](https://img.shields.io/badge/status--ready-0e8a16?style=flat-square) | `#0e8a16` | Ready for development |
+| ![status-in-progress](https://img.shields.io/badge/status--in--progress-1d76db?style=flat-square) | `#1d76db` | Currently being worked on |
+| ![status-blocked](https://img.shields.io/badge/status--blocked-d93f0b?style=flat-square) | `#d93f0b` | Blocked by dependencies |
+| ![status-needs-info](https://img.shields.io/badge/status--needs--info-d876e3?style=flat-square) | `#d876e3` | Waiting for more information |
 
 ### Area Labels
-<span style="background-color: #c2e0c6; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-auth</span> <span style="background-color: #bfd4f2; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-2fa</span> <span style="background-color: #f9d0c4; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-email</span> <span style="background-color: #fef2c0; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-admin</span> <span style="background-color: #d4c5f9; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-ui</span> <span style="background-color: #c5def5; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-movies</span> <span style="background-color: #ffc107; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-tmdb</span> <span style="background-color: #d876e3; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-database</span> <span style="background-color: #0db7ed; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-docker</span> <span style="background-color: #bfdadc; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">area-api</span>
+
+| Label | Color | Description |
+|-------|-------|-------------|
+| ![area-auth](https://img.shields.io/badge/area--auth-c2e0c6?style=flat-square) | `#c2e0c6` | Authentication & user management |
+| ![area-2fa](https://img.shields.io/badge/area--2fa-bfd4f2?style=flat-square) | `#bfd4f2` | Two-factor authentication |
+| ![area-email](https://img.shields.io/badge/area--email-f9d0c4?style=flat-square) | `#f9d0c4` | Email functionality |
+| ![area-admin](https://img.shields.io/badge/area--admin-fef2c0?style=flat-square) | `#fef2c0` | Admin panel & server management |
+| ![area-ui](https://img.shields.io/badge/area--ui-d4c5f9?style=flat-square) | `#d4c5f9` | User interface & frontend |
+| ![area-movies](https://img.shields.io/badge/area--movies-c5def5?style=flat-square) | `#c5def5` | Movie tracking & ratings |
+| ![area-tmdb](https://img.shields.io/badge/area--tmdb-ffc107?style=flat-square) | `#ffc107` | TMDB API integration |
+| ![area-database](https://img.shields.io/badge/area--database-d876e3?style=flat-square) | `#d876e3` | Database schema & migrations |
+| ![area-docker](https://img.shields.io/badge/area--docker-0db7ed?style=flat-square) | `#0db7ed` | Docker & containerization |
+| ![area-api](https://img.shields.io/badge/area--api-bfdadc?style=flat-square) | `#bfdadc` | API endpoints & integrations |
 
 ### Community & Generic Labels
-<span style="background-color: #7057ff; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">good first issue</span> <span style="background-color: #008672; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">help wanted</span> <span style="background-color: #cfd3d7; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">duplicate</span> <span style="background-color: #e4e669; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">invalid</span> <span style="background-color: #d876e3; color: white; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px;">question</span> <span style="background-color: #ffffff; color: black; padding: 2px 8px; border-radius: 3px; font-family: monospace; font-size: 12px; border: 1px solid #ccc;">wontfix</span>
+
+| Label | Color | Description |
+|-------|-------|-------------|
+| ![good first issue](https://img.shields.io/badge/good_first_issue-7057ff?style=flat-square) | `#7057ff` | Good for newcomers |
+| ![help wanted](https://img.shields.io/badge/help_wanted-008672?style=flat-square) | `#008672` | Extra attention is needed |
+| ![duplicate](https://img.shields.io/badge/duplicate-cfd3d7?style=flat-square) | `#cfd3d7` | This issue or pull request already exists |
+| ![invalid](https://img.shields.io/badge/invalid-e4e669?style=flat-square) | `#e4e669` | This doesn't seem right |
+| ![question](https://img.shields.io/badge/question-d876e3?style=flat-square) | `#d876e3` | Further information is requested |
+| ![wontfix](https://img.shields.io/badge/wontfix-ffffff?style=flat-square) | `#ffffff` | This will not be worked on |
 
 ## Label Requirements
 
