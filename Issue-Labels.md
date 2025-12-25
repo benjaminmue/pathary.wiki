@@ -11,64 +11,58 @@ Labels exist to improve:
 
 ## Label Groups
 
-> **View all labels**: [github.com/benjaminmue/pathary/labels](https://github.com/benjaminmue/pathary/labels)
+> **⚠️ For actual label appearance with colors, visit**: [github.com/benjaminmue/pathary/labels](https://github.com/benjaminmue/pathary/labels)
+>
+> GitHub Wiki doesn't support colored labels. The tables below show label names and descriptions only.
 
 ### Type Labels
 
 | Label | Description |
 |-------|-------------|
-| [<kbd> <br> bug <br> </kbd>](https://github.com/benjaminmue/pathary/labels/bug) | Something isn't working |
-| [<kbd> <br> enhancement <br> </kbd>](https://github.com/benjaminmue/pathary/labels/enhancement) | New feature or request |
-| [<kbd> <br> documentation <br> </kbd>](https://github.com/benjaminmue/pathary/labels/documentation) | Improvements or additions to documentation |
-| [<kbd> <br> security <br> </kbd>](https://github.com/benjaminmue/pathary/labels/security) | Security issues or implementations |
-| [<kbd> <br> performance <br> </kbd>](https://github.com/benjaminmue/pathary/labels/performance) | Performance optimization issues |
-| [<kbd> <br> refactor <br> </kbd>](https://github.com/benjaminmue/pathary/labels/refactor) | Code quality improvements without new features |
-| [<kbd> <br> chore <br> </kbd>](https://github.com/benjaminmue/pathary/labels/chore) | Maintenance tasks (dependencies, tooling, CI) |
+| `bug` | Something isn't working |
+| `enhancement` | New feature or request |
+| `documentation` | Improvements or additions to documentation |
+| `security` | Security issues or implementations |
+| `performance` | Performance optimization issues |
+| `refactor` | Code quality improvements without new features |
+| `chore` | Maintenance tasks (dependencies, tooling, CI) |
 
 ### Priority Labels
 
-| Label | Description |
-|-------|-------------|
-| [<kbd> <br> priority-p0 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p0) | Critical/Blocker - Must be fixed immediately |
-| [<kbd> <br> priority-p1 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p1) | High priority - Should be addressed soon |
-| [<kbd> <br> priority-p2 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p2) | Medium priority - Normal timeline |
-| [<kbd> <br> priority-p3 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p3) | Low priority - Nice to have |
+- `priority-p0` - Critical/Blocker - Must be fixed immediately
+- `priority-p1` - High priority - Should be addressed soon
+- `priority-p2` - Medium priority - Normal timeline
+- `priority-p3` - Low priority - Nice to have
 
 ### Status Labels
 
-| Label | Description |
-|-------|-------------|
-| [<kbd> <br> status-triage <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-triage) | Needs initial review and categorization |
-| [<kbd> <br> status-ready <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-ready) | Ready for development |
-| [<kbd> <br> status-in-progress <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-in-progress) | Currently being worked on |
-| [<kbd> <br> status-blocked <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-blocked) | Blocked by dependencies or external factors |
-| [<kbd> <br> status-needs-info <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-needs-info) | Waiting for more information from reporter |
+- `status-triage` - Needs initial review and categorization
+- `status-ready` - Ready for development
+- `status-in-progress` - Currently being worked on
+- `status-blocked` - Blocked by dependencies or external factors
+- `status-needs-info` - Waiting for more information from reporter
 
 ### Area Labels
 
-| Label | Description |
-|-------|-------------|
-| [<kbd> <br> area-auth <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-auth) | Authentication & user management |
-| [<kbd> <br> area-2fa <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-2fa) | Two-factor authentication |
-| [<kbd> <br> area-email <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-email) | Email functionality (SMTP, OAuth, notifications) |
-| [<kbd> <br> area-admin <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-admin) | Admin panel & server management |
-| [<kbd> <br> area-ui <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-ui) | User interface & frontend |
-| [<kbd> <br> area-movies <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-movies) | Movie tracking & ratings |
-| [<kbd> <br> area-tmdb <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-tmdb) | TMDB API integration |
-| [<kbd> <br> area-database <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-database) | Database schema & migrations |
-| [<kbd> <br> area-docker <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-docker) | Docker & containerization |
-| [<kbd> <br> area-api <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-api) | API endpoints & integrations |
+- `area-auth` - Authentication & user management
+- `area-2fa` - Two-factor authentication
+- `area-email` - Email functionality (SMTP, OAuth, notifications)
+- `area-admin` - Admin panel & server management
+- `area-ui` - User interface & frontend
+- `area-movies` - Movie tracking & ratings
+- `area-tmdb` - TMDB API integration
+- `area-database` - Database schema & migrations
+- `area-docker` - Docker & containerization
+- `area-api` - API endpoints & integrations
 
 ### Community & Generic Labels
 
-| Label | Description |
-|-------|-------------|
-| [<kbd> <br> good first issue <br> </kbd>](https://github.com/benjaminmue/pathary/labels/good%20first%20issue) | Good for newcomers |
-| [<kbd> <br> help wanted <br> </kbd>](https://github.com/benjaminmue/pathary/labels/help%20wanted) | Extra attention is needed |
-| [<kbd> <br> duplicate <br> </kbd>](https://github.com/benjaminmue/pathary/labels/duplicate) | This issue or pull request already exists |
-| [<kbd> <br> invalid <br> </kbd>](https://github.com/benjaminmue/pathary/labels/invalid) | This doesn't seem right |
-| [<kbd> <br> question <br> </kbd>](https://github.com/benjaminmue/pathary/labels/question) | Further information is requested |
-| [<kbd> <br> wontfix <br> </kbd>](https://github.com/benjaminmue/pathary/labels/wontfix) | This will not be worked on |
+- `good first issue` - Good for newcomers
+- `help wanted` - Extra attention is needed
+- `duplicate` - This issue or pull request already exists
+- `invalid` - This doesn't seem right
+- `question` - Further information is requested
+- `wontfix` - This will not be worked on
 
 ## Label Requirements
 
