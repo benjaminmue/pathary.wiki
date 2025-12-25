@@ -11,58 +11,64 @@ Labels exist to improve:
 
 ## Label Groups
 
-> **⚠️ For actual label appearance with colors, visit**: [github.com/benjaminmue/pathary/labels](https://github.com/benjaminmue/pathary/labels)
->
-> GitHub Wiki doesn't support colored labels. The tables below show label names and descriptions only.
+> **View all labels**: [github.com/benjaminmue/pathary/labels](https://github.com/benjaminmue/pathary/labels)
 
 ### Type Labels
 
 | Label | Description |
 |-------|-------------|
-| `bug` | Something isn't working |
-| `enhancement` | New feature or request |
-| `documentation` | Improvements or additions to documentation |
-| `security` | Security issues or implementations |
-| `performance` | Performance optimization issues |
-| `refactor` | Code quality improvements without new features |
-| `chore` | Maintenance tasks (dependencies, tooling, CI) |
+| ![](https://img.shields.io/static/v1?label=&message=bug&color=d73a4a&style=flat) | Something isn't working |
+| ![](https://img.shields.io/static/v1?label=&message=enhancement&color=0e8a16&style=flat) | New feature or request |
+| ![](https://img.shields.io/static/v1?label=&message=documentation&color=0075ca&style=flat) | Improvements or additions to documentation |
+| ![](https://img.shields.io/static/v1?label=&message=security&color=d93f0b&style=flat) | Security issues or implementations |
+| ![](https://img.shields.io/static/v1?label=&message=performance&color=1d76db&style=flat) | Performance optimization issues |
+| ![](https://img.shields.io/static/v1?label=&message=refactor&color=ededed&style=flat&labelColor=ededed) | Code quality improvements without new features |
+| ![](https://img.shields.io/static/v1?label=&message=chore&color=fef2c0&style=flat&labelColor=fef2c0) | Maintenance tasks (dependencies, tooling, CI) |
 
 ### Priority Labels
 
-- `priority-p0` - Critical/Blocker - Must be fixed immediately
-- `priority-p1` - High priority - Should be addressed soon
-- `priority-p2` - Medium priority - Normal timeline
-- `priority-p3` - Low priority - Nice to have
+| Label | Description |
+|-------|-------------|
+| ![](https://img.shields.io/static/v1?label=&message=priority-p0&color=b60205&style=flat) | Critical/Blocker - Must be fixed immediately |
+| ![](https://img.shields.io/static/v1?label=&message=priority-p1&color=d93f0b&style=flat) | High priority - Should be addressed soon |
+| ![](https://img.shields.io/static/v1?label=&message=priority-p2&color=fbca04&style=flat) | Medium priority - Normal timeline |
+| ![](https://img.shields.io/static/v1?label=&message=priority-p3&color=fef2c0&style=flat&labelColor=fef2c0) | Low priority - Nice to have |
 
 ### Status Labels
 
-- `status-triage` - Needs initial review and categorization
-- `status-ready` - Ready for development
-- `status-in-progress` - Currently being worked on
-- `status-blocked` - Blocked by dependencies or external factors
-- `status-needs-info` - Waiting for more information from reporter
+| Label | Description |
+|-------|-------------|
+| ![](https://img.shields.io/static/v1?label=&message=status-triage&color=ededed&style=flat&labelColor=ededed) | Needs initial review and categorization |
+| ![](https://img.shields.io/static/v1?label=&message=status-ready&color=0e8a16&style=flat) | Ready for development |
+| ![](https://img.shields.io/static/v1?label=&message=status-in-progress&color=1d76db&style=flat) | Currently being worked on |
+| ![](https://img.shields.io/static/v1?label=&message=status-blocked&color=d93f0b&style=flat) | Blocked by dependencies or external factors |
+| ![](https://img.shields.io/static/v1?label=&message=status-needs-info&color=d876e3&style=flat) | Waiting for more information from reporter |
 
 ### Area Labels
 
-- `area-auth` - Authentication & user management
-- `area-2fa` - Two-factor authentication
-- `area-email` - Email functionality (SMTP, OAuth, notifications)
-- `area-admin` - Admin panel & server management
-- `area-ui` - User interface & frontend
-- `area-movies` - Movie tracking & ratings
-- `area-tmdb` - TMDB API integration
-- `area-database` - Database schema & migrations
-- `area-docker` - Docker & containerization
-- `area-api` - API endpoints & integrations
+| Label | Description |
+|-------|-------------|
+| ![](https://img.shields.io/static/v1?label=&message=area-auth&color=c2e0c6&style=flat&labelColor=c2e0c6) | Authentication & user management |
+| ![](https://img.shields.io/static/v1?label=&message=area-2fa&color=bfd4f2&style=flat&labelColor=bfd4f2) | Two-factor authentication |
+| ![](https://img.shields.io/static/v1?label=&message=area-email&color=f9d0c4&style=flat&labelColor=f9d0c4) | Email functionality (SMTP, OAuth, notifications) |
+| ![](https://img.shields.io/static/v1?label=&message=area-admin&color=fef2c0&style=flat&labelColor=fef2c0) | Admin panel & server management |
+| ![](https://img.shields.io/static/v1?label=&message=area-ui&color=d4c5f9&style=flat&labelColor=d4c5f9) | User interface & frontend |
+| ![](https://img.shields.io/static/v1?label=&message=area-movies&color=c5def5&style=flat&labelColor=c5def5) | Movie tracking & ratings |
+| ![](https://img.shields.io/static/v1?label=&message=area-tmdb&color=ffc107&style=flat&labelColor=ffc107) | TMDB API integration |
+| ![](https://img.shields.io/static/v1?label=&message=area-database&color=d876e3&style=flat) | Database schema & migrations |
+| ![](https://img.shields.io/static/v1?label=&message=area-docker&color=0db7ed&style=flat) | Docker & containerization |
+| ![](https://img.shields.io/static/v1?label=&message=area-api&color=bfdadc&style=flat&labelColor=bfdadc) | API endpoints & integrations |
 
 ### Community & Generic Labels
 
-- `good first issue` - Good for newcomers
-- `help wanted` - Extra attention is needed
-- `duplicate` - This issue or pull request already exists
-- `invalid` - This doesn't seem right
-- `question` - Further information is requested
-- `wontfix` - This will not be worked on
+| Label | Description |
+|-------|-------------|
+| ![](https://img.shields.io/static/v1?label=&message=good+first+issue&color=7057ff&style=flat) | Good for newcomers |
+| ![](https://img.shields.io/static/v1?label=&message=help+wanted&color=008672&style=flat) | Extra attention is needed |
+| ![](https://img.shields.io/static/v1?label=&message=duplicate&color=cfd3d7&style=flat&labelColor=cfd3d7) | This issue or pull request already exists |
+| ![](https://img.shields.io/static/v1?label=&message=invalid&color=e4e669&style=flat&labelColor=e4e669) | This doesn't seem right |
+| ![](https://img.shields.io/static/v1?label=&message=question&color=d876e3&style=flat) | Further information is requested |
+| ![](https://img.shields.io/static/v1?label=&message=wontfix&color=ffffff&style=flat&labelColor=ffffff) | This will not be worked on |
 
 ## Label Requirements
 
