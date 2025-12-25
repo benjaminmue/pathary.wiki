@@ -20,54 +20,54 @@ This page documents the GitHub Issue label taxonomy for Pathary.
 
 Choose exactly one:
 
-- `bug` - Something isn't working correctly
-- `enhancement` - New feature or request
-- `documentation` - Improvements or additions to documentation
-- `security` - Security issues or implementations
-- `performance` - Performance optimization issues
-- `refactor` - Code quality improvements without new features
-- `chore` - Maintenance tasks (dependencies, tooling, CI)
+- <kbd>bug</kbd> - Something isn't working correctly
+- <kbd>enhancement</kbd> - New feature or request
+- <kbd>documentation</kbd> - Improvements or additions to documentation
+- <kbd>security</kbd> - Security issues or implementations
+- <kbd>performance</kbd> - Performance optimization issues
+- <kbd>refactor</kbd> - Code quality improvements without new features
+- <kbd>chore</kbd> - Maintenance tasks (dependencies, tooling, CI)
 
 ### Priority Labels
 
 Choose exactly one:
 
-- `priority-p0` - Critical/Blocker - Must be fixed immediately
-- `priority-p1` - High priority - Should be addressed soon
-- `priority-p2` - Medium priority - Normal timeline
-- `priority-p3` - Low priority - Nice to have
+- <kbd>priority-p0</kbd> - Critical/Blocker - Must be fixed immediately
+- <kbd>priority-p1</kbd> - High priority - Should be addressed soon
+- <kbd>priority-p2</kbd> - Medium priority - Normal timeline
+- <kbd>priority-p3</kbd> - Low priority - Nice to have
 
 ### Area Labels
 
 Choose one or more:
 
-- `area-auth` - Authentication & user management
-- `area-2fa` - Two-factor authentication
-- `area-email` - Email functionality (SMTP, OAuth, notifications)
-- `area-admin` - Admin panel & server management
-- `area-ui` - User interface & frontend
-- `area-movies` - Movie tracking & ratings
-- `area-tmdb` - TMDB API integration
-- `area-database` - Database schema & migrations
-- `area-docker` - Docker & containerization
-- `area-api` - API endpoints & integrations
+- <kbd>area-auth</kbd> - Authentication & user management
+- <kbd>area-2fa</kbd> - Two-factor authentication
+- <kbd>area-email</kbd> - Email functionality (SMTP, OAuth, notifications)
+- <kbd>area-admin</kbd> - Admin panel & server management
+- <kbd>area-ui</kbd> - User interface & frontend
+- <kbd>area-movies</kbd> - Movie tracking & ratings
+- <kbd>area-tmdb</kbd> - TMDB API integration
+- <kbd>area-database</kbd> - Database schema & migrations
+- <kbd>area-docker</kbd> - Docker & containerization
+- <kbd>area-api</kbd> - API endpoints & integrations
 
 ### Status Labels (Optional)
 
-- `status-triage` - Needs initial review and categorization
-- `status-ready` - Ready for development
-- `status-in-progress` - Currently being worked on
-- `status-blocked` - Blocked by dependencies or external factors
-- `status-needs-info` - Waiting for more information from reporter
+- <kbd>status-triage</kbd> - Needs initial review and categorization
+- <kbd>status-ready</kbd> - Ready for development
+- <kbd>status-in-progress</kbd> - Currently being worked on
+- <kbd>status-blocked</kbd> - Blocked by dependencies or external factors
+- <kbd>status-needs-info</kbd> - Waiting for more information from reporter
 
 ### Community & Generic Labels
 
-- `good first issue` - Good for newcomers
-- `help wanted` - Extra attention is needed
-- `duplicate` - This issue or pull request already exists
-- `invalid` - This doesn't seem right
-- `question` - Further information is requested
-- `wontfix` - This will not be worked on
+- <kbd>good first issue</kbd> - Good for newcomers
+- <kbd>help wanted</kbd> - Extra attention is needed
+- <kbd>duplicate</kbd> - This issue or pull request already exists
+- <kbd>invalid</kbd> - This doesn't seem right
+- <kbd>question</kbd> - Further information is requested
+- <kbd>wontfix</kbd> - This will not be worked on
 
 ## Triage Checklist
 
@@ -84,26 +84,26 @@ When creating or triaging an issue:
 
 **Issue**: "XSS vulnerability in user profile form"
 
-**Labels**: `security`, `priority-p0`, `area-ui`, `area-auth`, `status-triage`
+**Labels**: <kbd>security</kbd>, <kbd>priority-p0</kbd>, <kbd>area-ui</kbd>, <kbd>area-auth</kbd>, <kbd>status-triage</kbd>
 
 ### Feature Request
 
 **Issue**: "Add email notifications for new ratings"
 
-**Labels**: `enhancement`, `priority-p2`, `area-email`, `area-movies`, `status-triage`
+**Labels**: <kbd>enhancement</kbd>, <kbd>priority-p2</kbd>, <kbd>area-email</kbd>, <kbd>area-movies</kbd>, <kbd>status-triage</kbd>
 
 ### Performance Issue
 
 **Issue**: "Movie list page loads slowly with 1000+ movies"
 
-**Labels**: `performance`, `priority-p1`, `area-movies`, `area-database`, `status-ready`
+**Labels**: <kbd>performance</kbd>, <kbd>priority-p1</kbd>, <kbd>area-movies</kbd>, <kbd>area-database</kbd>, <kbd>status-ready</kbd>
 
 ### Documentation Update
 
 **Issue**: "Add OAuth setup instructions to wiki"
 
-**Labels**: `documentation`, `priority-p2`, `area-email`, `status-triage`
+**Labels**: <kbd>documentation</kbd>, <kbd>priority-p2</kbd>, <kbd>area-email</kbd>, <kbd>status-triage</kbd>
 
 ## Questions?
 
-If unsure which labels to apply, add `status-triage` and a maintainer will review during triage.
+If unsure which labels to apply, add <kbd>status-triage</kbd> and a maintainer will review during triage.
