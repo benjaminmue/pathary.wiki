@@ -20,54 +20,64 @@ This page documents the GitHub Issue label taxonomy for Pathary.
 
 Choose exactly one:
 
-- ![bug](bug.svg) - Something isn't working correctly
-- ![enhancement](enhancement.svg) - New feature or request
-- ![documentation](documentation.svg) - Improvements or additions to documentation
-- ![security](security.svg) - Security issues or implementations
-- ![performance](performance.svg) - Performance optimization issues
-- ![refactor](refactor.svg) - Code quality improvements without new features
-- ![chore](chore.svg) - Maintenance tasks (dependencies, tooling, CI)
+| Label | Description |
+|:---:|:---:|
+| ![bug](bug.svg) | Something isn't working correctly |
+| ![enhancement](enhancement.svg) | New feature or request |
+| ![documentation](documentation.svg) | Improvements or additions to documentation |
+| ![security](security.svg) | Security issues or implementations |
+| ![performance](performance.svg) | Performance optimization issues |
+| ![refactor](refactor.svg) | Code quality improvements without new features |
+| ![chore](chore.svg) | Maintenance tasks (dependencies, tooling, CI) |
 
 ### Priority Labels
 
 Choose exactly one:
 
-- ![priority-p0](priority-p0.svg) - Critical/Blocker - Must be fixed immediately
-- ![priority-p1](priority-p1.svg) - High priority - Should be addressed soon
-- ![priority-p2](priority-p2.svg) - Medium priority - Normal timeline
-- ![priority-p3](priority-p3.svg) - Low priority - Nice to have
+| Label | Description |
+|:---:|:---:|
+| ![priority-p0](priority-p0.svg) | Critical/Blocker - Must be fixed immediately |
+| ![priority-p1](priority-p1.svg) | High priority - Should be addressed soon |
+| ![priority-p2](priority-p2.svg) | Medium priority - Normal timeline |
+| ![priority-p3](priority-p3.svg) | Low priority - Nice to have |
 
 ### Area Labels
 
 Choose one or more:
 
-- ![area-auth](area-auth.svg) - Authentication & user management
-- ![area-2fa](area-2fa.svg) - Two-factor authentication
-- ![area-email](area-email.svg) - Email functionality (SMTP, OAuth, notifications)
-- ![area-admin](area-admin.svg) - Admin panel & server management
-- ![area-ui](area-ui.svg) - User interface & frontend
-- ![area-movies](area-movies.svg) - Movie tracking & ratings
-- ![area-tmdb](area-tmdb.svg) - TMDB API integration
-- ![area-database](area-database.svg) - Database schema & migrations
-- ![area-docker](area-docker.svg) - Docker & containerization
-- ![area-api](area-api.svg) - API endpoints & integrations
+| Label | Description |
+|:---:|:---:|
+| ![area-auth](area-auth.svg) | Authentication & user management |
+| ![area-2fa](area-2fa.svg) | Two-factor authentication |
+| ![area-email](area-email.svg) | Email functionality (SMTP, OAuth, notifications) |
+| ![area-admin](area-admin.svg) | Admin panel & server management |
+| ![area-ui](area-ui.svg) | User interface & frontend |
+| ![area-movies](area-movies.svg) | Movie tracking & ratings |
+| ![area-tmdb](area-tmdb.svg) | TMDB API integration |
+| ![area-database](area-database.svg) | Database schema & migrations |
+| ![area-docker](area-docker.svg) | Docker & containerization |
+| ![area-api](area-api.svg) | API endpoints & integrations |
 
 ### Status Labels (Optional)
 
-- ![status-triage](status-triage.svg) - Needs initial review and categorization
-- ![status-ready](status-ready.svg) - Ready for development
-- ![status-in-progress](status-in-progress.svg) - Currently being worked on
-- ![status-blocked](status-blocked.svg) - Blocked by dependencies or external factors
-- ![status-needs-info](status-needs-info.svg) - Waiting for more information from reporter
+| Label | Description |
+|:---:|:---:|
+| ![status-triage](status-triage.svg) | Needs initial review and categorization |
+| ![status-ready](status-ready.svg) | Ready for development |
+| ![status-in-progress](status-in-progress.svg) | Currently being worked on |
+| ![status-blocked](status-blocked.svg) | Blocked by dependencies or external factors |
+| ![status-needs-info](status-needs-info.svg) | Waiting for more information from reporter |
 
 ### Community & Generic Labels
 
-- ![good first issue](good%20first%20issue.svg) - Good for newcomers
-- ![help wanted](help%20wanted.svg) - Extra attention is needed
-- ![duplicate](duplicate.svg) - This issue or pull request already exists
-- ![invalid](invalid.svg) - This doesn't seem right
-- ![question](question.svg) - Further information is requested
-- ![wontfix](wontfix.svg) - This will not be worked on
+| Label | Description |
+|:---:|:---:|
+| ![good first issue](good%20first%20issue.svg) | Good for newcomers |
+| ![help wanted](help%20wanted.svg) | Extra attention is needed |
+| ![duplicate](duplicate.svg) | This issue or pull request already exists |
+| ![invalid](invalid.svg) | This doesn't seem right |
+| ![question](question.svg) | Further information is requested |
+| ![wontfix](wontfix.svg) | This will not be worked on |
 
 ## Triage Checklist
 
@@ -84,25 +94,25 @@ When creating or triaging an issue:
 
 **Issue**: "XSS vulnerability in user profile form"
 
-**Labels**: ![security](security.svg), ![priority-p0](priority-p0.svg), ![area-ui](area-ui.svg), ![area-auth](area-auth.svg), ![status-triage](status-triage.svg)
+**Labels**: ![security](security.svg) ![priority-p0](priority-p0.svg) ![area-ui](area-ui.svg) ![area-auth](area-auth.svg) ![status-triage](status-triage.svg)
 
 ### Feature Request
 
 **Issue**: "Add email notifications for new ratings"
 
-**Labels**: ![enhancement](enhancement.svg), ![priority-p2](priority-p2.svg), ![area-email](area-email.svg), ![area-movies](area-movies.svg), ![status-triage](status-triage.svg)
+**Labels**: ![enhancement](enhancement.svg) ![priority-p2](priority-p2.svg) ![area-email](area-email.svg) ![area-movies](area-movies.svg) ![status-triage](status-triage.svg)
 
 ### Performance Issue
 
 **Issue**: "Movie list page loads slowly with 1000+ movies"
 
-**Labels**: ![performance](performance.svg), ![priority-p1](priority-p1.svg), ![area-movies](area-movies.svg), ![area-database](area-database.svg), ![status-ready](status-ready.svg)
+**Labels**: ![performance](performance.svg) ![priority-p1](priority-p1.svg) ![area-movies](area-movies.svg) ![area-database](area-database.svg) ![status-ready](status-ready.svg)
 
 ### Documentation Update
 
 **Issue**: "Add OAuth setup instructions to wiki"
 
-**Labels**: ![documentation](documentation.svg), ![priority-p2](priority-p2.svg), ![area-email](area-email.svg), ![status-triage](status-triage.svg)
+**Labels**: ![documentation](documentation.svg) ![priority-p2](priority-p2.svg) ![area-email](area-email.svg) ![status-triage](status-triage.svg)
 
 ## Questions?
 
