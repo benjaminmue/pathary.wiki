@@ -9,66 +9,66 @@ Labels exist to improve:
 - **Prioritization**: Understand urgency and impact
 - **Searchability**: Filter issues by area, type, or status
 
-## Label Color Legend
+## Label Groups
 
-> **Note**: Colors are synced to GitHub labels. Each label group uses a consistent color scheme for easy visual identification.
+> **View all labels**: [github.com/benjaminmue/pathary/labels](https://github.com/benjaminmue/pathary/labels)
 
 ### Type Labels
 
-| Label | Color | Description |
-|-------|-------|-------------|
-| ![bug](https://img.shields.io/badge/bug-d73a4a?style=flat-square) | `#d73a4a` | Something isn't working |
-| ![enhancement](https://img.shields.io/badge/enhancement-0e8a16?style=flat-square) | `#0e8a16` | New feature or request |
-| ![documentation](https://img.shields.io/badge/documentation-0075ca?style=flat-square) | `#0075ca` | Improvements or additions to documentation |
-| ![security](https://img.shields.io/badge/security-d93f0b?style=flat-square) | `#d93f0b` | Security issues or implementations |
-| ![performance](https://img.shields.io/badge/performance-1d76db?style=flat-square) | `#1d76db` | Performance optimization issues |
-| ![refactor](https://img.shields.io/badge/refactor-ededed?style=flat-square) | `#ededed` | Code quality improvements |
-| ![chore](https://img.shields.io/badge/chore-fef2c0?style=flat-square) | `#fef2c0` | Maintenance tasks |
+| Label | Description |
+|-------|-------------|
+| [<kbd> <br> bug <br> </kbd>](https://github.com/benjaminmue/pathary/labels/bug) | Something isn't working |
+| [<kbd> <br> enhancement <br> </kbd>](https://github.com/benjaminmue/pathary/labels/enhancement) | New feature or request |
+| [<kbd> <br> documentation <br> </kbd>](https://github.com/benjaminmue/pathary/labels/documentation) | Improvements or additions to documentation |
+| [<kbd> <br> security <br> </kbd>](https://github.com/benjaminmue/pathary/labels/security) | Security issues or implementations |
+| [<kbd> <br> performance <br> </kbd>](https://github.com/benjaminmue/pathary/labels/performance) | Performance optimization issues |
+| [<kbd> <br> refactor <br> </kbd>](https://github.com/benjaminmue/pathary/labels/refactor) | Code quality improvements without new features |
+| [<kbd> <br> chore <br> </kbd>](https://github.com/benjaminmue/pathary/labels/chore) | Maintenance tasks (dependencies, tooling, CI) |
 
 ### Priority Labels
 
-| Label | Color | Description |
-|-------|-------|-------------|
-| ![priority-p0](https://img.shields.io/badge/priority--p0-b60205?style=flat-square) | `#b60205` | Critical/Blocker |
-| ![priority-p1](https://img.shields.io/badge/priority--p1-d93f0b?style=flat-square) | `#d93f0b` | High priority |
-| ![priority-p2](https://img.shields.io/badge/priority--p2-fbca04?style=flat-square) | `#fbca04` | Medium priority |
-| ![priority-p3](https://img.shields.io/badge/priority--p3-fef2c0?style=flat-square) | `#fef2c0` | Low priority |
+| Label | Description |
+|-------|-------------|
+| [<kbd> <br> priority-p0 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p0) | Critical/Blocker - Must be fixed immediately |
+| [<kbd> <br> priority-p1 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p1) | High priority - Should be addressed soon |
+| [<kbd> <br> priority-p2 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p2) | Medium priority - Normal timeline |
+| [<kbd> <br> priority-p3 <br> </kbd>](https://github.com/benjaminmue/pathary/labels/priority-p3) | Low priority - Nice to have |
 
 ### Status Labels
 
-| Label | Color | Description |
-|-------|-------|-------------|
-| ![status-triage](https://img.shields.io/badge/status--triage-ededed?style=flat-square) | `#ededed` | Needs initial review |
-| ![status-ready](https://img.shields.io/badge/status--ready-0e8a16?style=flat-square) | `#0e8a16` | Ready for development |
-| ![status-in-progress](https://img.shields.io/badge/status--in--progress-1d76db?style=flat-square) | `#1d76db` | Currently being worked on |
-| ![status-blocked](https://img.shields.io/badge/status--blocked-d93f0b?style=flat-square) | `#d93f0b` | Blocked by dependencies |
-| ![status-needs-info](https://img.shields.io/badge/status--needs--info-d876e3?style=flat-square) | `#d876e3` | Waiting for more information |
+| Label | Description |
+|-------|-------------|
+| [<kbd> <br> status-triage <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-triage) | Needs initial review and categorization |
+| [<kbd> <br> status-ready <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-ready) | Ready for development |
+| [<kbd> <br> status-in-progress <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-in-progress) | Currently being worked on |
+| [<kbd> <br> status-blocked <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-blocked) | Blocked by dependencies or external factors |
+| [<kbd> <br> status-needs-info <br> </kbd>](https://github.com/benjaminmue/pathary/labels/status-needs-info) | Waiting for more information from reporter |
 
 ### Area Labels
 
-| Label | Color | Description |
-|-------|-------|-------------|
-| ![area-auth](https://img.shields.io/badge/area--auth-c2e0c6?style=flat-square) | `#c2e0c6` | Authentication & user management |
-| ![area-2fa](https://img.shields.io/badge/area--2fa-bfd4f2?style=flat-square) | `#bfd4f2` | Two-factor authentication |
-| ![area-email](https://img.shields.io/badge/area--email-f9d0c4?style=flat-square) | `#f9d0c4` | Email functionality |
-| ![area-admin](https://img.shields.io/badge/area--admin-fef2c0?style=flat-square) | `#fef2c0` | Admin panel & server management |
-| ![area-ui](https://img.shields.io/badge/area--ui-d4c5f9?style=flat-square) | `#d4c5f9` | User interface & frontend |
-| ![area-movies](https://img.shields.io/badge/area--movies-c5def5?style=flat-square) | `#c5def5` | Movie tracking & ratings |
-| ![area-tmdb](https://img.shields.io/badge/area--tmdb-ffc107?style=flat-square) | `#ffc107` | TMDB API integration |
-| ![area-database](https://img.shields.io/badge/area--database-d876e3?style=flat-square) | `#d876e3` | Database schema & migrations |
-| ![area-docker](https://img.shields.io/badge/area--docker-0db7ed?style=flat-square) | `#0db7ed` | Docker & containerization |
-| ![area-api](https://img.shields.io/badge/area--api-bfdadc?style=flat-square) | `#bfdadc` | API endpoints & integrations |
+| Label | Description |
+|-------|-------------|
+| [<kbd> <br> area-auth <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-auth) | Authentication & user management |
+| [<kbd> <br> area-2fa <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-2fa) | Two-factor authentication |
+| [<kbd> <br> area-email <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-email) | Email functionality (SMTP, OAuth, notifications) |
+| [<kbd> <br> area-admin <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-admin) | Admin panel & server management |
+| [<kbd> <br> area-ui <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-ui) | User interface & frontend |
+| [<kbd> <br> area-movies <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-movies) | Movie tracking & ratings |
+| [<kbd> <br> area-tmdb <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-tmdb) | TMDB API integration |
+| [<kbd> <br> area-database <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-database) | Database schema & migrations |
+| [<kbd> <br> area-docker <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-docker) | Docker & containerization |
+| [<kbd> <br> area-api <br> </kbd>](https://github.com/benjaminmue/pathary/labels/area-api) | API endpoints & integrations |
 
 ### Community & Generic Labels
 
-| Label | Color | Description |
-|-------|-------|-------------|
-| ![good first issue](https://img.shields.io/badge/good_first_issue-7057ff?style=flat-square) | `#7057ff` | Good for newcomers |
-| ![help wanted](https://img.shields.io/badge/help_wanted-008672?style=flat-square) | `#008672` | Extra attention is needed |
-| ![duplicate](https://img.shields.io/badge/duplicate-cfd3d7?style=flat-square) | `#cfd3d7` | This issue or pull request already exists |
-| ![invalid](https://img.shields.io/badge/invalid-e4e669?style=flat-square) | `#e4e669` | This doesn't seem right |
-| ![question](https://img.shields.io/badge/question-d876e3?style=flat-square) | `#d876e3` | Further information is requested |
-| ![wontfix](https://img.shields.io/badge/wontfix-ffffff?style=flat-square) | `#ffffff` | This will not be worked on |
+| Label | Description |
+|-------|-------------|
+| [<kbd> <br> good first issue <br> </kbd>](https://github.com/benjaminmue/pathary/labels/good%20first%20issue) | Good for newcomers |
+| [<kbd> <br> help wanted <br> </kbd>](https://github.com/benjaminmue/pathary/labels/help%20wanted) | Extra attention is needed |
+| [<kbd> <br> duplicate <br> </kbd>](https://github.com/benjaminmue/pathary/labels/duplicate) | This issue or pull request already exists |
+| [<kbd> <br> invalid <br> </kbd>](https://github.com/benjaminmue/pathary/labels/invalid) | This doesn't seem right |
+| [<kbd> <br> question <br> </kbd>](https://github.com/benjaminmue/pathary/labels/question) | Further information is requested |
+| [<kbd> <br> wontfix <br> </kbd>](https://github.com/benjaminmue/pathary/labels/wontfix) | This will not be worked on |
 
 ## Label Requirements
 
