@@ -102,6 +102,9 @@ Pathary is a self-hosted movie tracking application for friend groups. Rate movi
 - [Deployment](Deployment) - Docker, reverse proxy, and production setup
 - [Logging and Troubleshooting](Logging-and-Troubleshooting) - Debugging issues
 
+### Contributing
+- [Issue Labels](Issue-Labels) - Label taxonomy and triage guidelines
+
 ---
 
 ## Quick Links
