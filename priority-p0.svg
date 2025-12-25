@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="86" height="20" role="img" aria-label="priority-p0">
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="20" role="img" aria-label="priority-p0">
   <title>priority-p0</title>
-  <linearGradient id="s" x2="0" y2="100%">
-    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
-    <stop offset="1" stop-opacity=".1"/>
-  </linearGradient>
-  <clipPath id="r">
-    <rect width="86" height="20" rx="3" fill="#fff"/>
-  </clipPath>
-  <g clip-path="url(#r)">
-    <rect width="86" height="20" fill="#b60205"/>
-    <rect width="86" height="20" fill="url(#s)"/>
+  <g>
+    <!-- Background with semi-transparent color -->
+    <rect width="93" height="20" rx="10" fill="rgba(182,2,5,0.18)"/>
+    <!-- Border -->
+    <rect width="93" height="20" rx="10" fill="none" stroke="rgba(253,155,156,0.3)" stroke-width="1"/>
   </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
-    <text aria-hidden="true" x="430" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="660">priority-p0</text>
-    <text x="430" y="140" transform="scale(.1)" fill="#ffffff" textLength="660">priority-p0</text>
+  <g>
+    <!-- Text -->
+    <text x="46.5" y="14" 
+          text-anchor="middle" 
+          font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" 
+          font-size="12" 
+          font-weight="600"
+          fill="rgb(253,155,156)">priority-p0</text>
   </g>
 </svg>
