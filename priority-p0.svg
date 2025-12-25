@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="164" height="40" viewBox="0 0 164 40" role="img" aria-label="priority-p0">
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="20" viewBox="0 0 82 20" role="img" aria-label="priority-p0">
   <title>priority-p0</title>
   <!-- Pill-shaped background with border -->
-  <rect width="164" height="40" rx="20"
+  <rect width="82" height="20" rx="10"
         fill="#2C1316"
         stroke="#5E3739"
         stroke-width="1"/>
   <!-- Centered text -->
-  <text x="82.0" y="26.0"
+  <text x="41.0" y="13.4375"
         text-anchor="middle"
         font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
-        font-size="18"
+        font-size="11"
         font-weight="600"
         fill="#E98D8F">priority-p0</text>
 </svg>
