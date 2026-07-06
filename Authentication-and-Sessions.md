@@ -170,10 +170,12 @@ Profile → Security Tab → Enable 2FA
 
 **Routes**:
 ```
-POST /profile/security/totp/enable      # Generate QR code
+POST /profile/security/totp/enable      # Generate QR code (also "Set up on a new device")
 POST /profile/security/totp/verify      # Verify and save TOTP
-POST /profile/security/totp/disable     # Disable 2FA
+POST /profile/security/totp/disable     # Blocked — returns HTTP 403 (2FA is mandatory)
 ```
+
+**2FA is mandatory.** Every account must have 2FA configured; it cannot be disabled. Users who log in without 2FA set up are redirected to `/profile/security` until they complete setup, and the token endpoint below rejects them with `TwoFactorSetupRequired` (HTTP 403). See [Two-Factor Authentication](Two-Factor-Authentication) for the full details.
 
 ### Login with 2FA
 
@@ -257,6 +259,27 @@ curl https://pathary.example.com/api/users/john/history/movies \
 |--------|----------|-------------|
 | `X-Movary-Client` | Yes (login) | Client identifier |
 | `X-Movary-Token` | Yes (API calls) | Authentication token |
+
+## Login Rate Limiting (Brute-Force Protection)
+
+The login/token endpoint (`POST /api/authentication/token`) is rate-limited per client IP address to slow down brute-force attacks.
+
+| Behavior | Value |
+|----------|-------|
+| Failed-attempt threshold | 10 failed attempts |
+| Time window | 15 minutes |
+| Response when exceeded | **HTTP 429 Too Many Requests** for the remainder of the window |
+| Scope | Per client IP address |
+
+Key properties:
+
+- **Persistent** — failed attempts are recorded in the database (`login_attempts` table), so the limit cannot be bypassed by clearing cookies or dropping the session.
+- **Only real failures count** — a wrong email/password combination counts as a failed attempt.
+- **These do not count as failures**:
+  - Successful logins.
+  - `MissingTotpCode` — a correct email/password where only the 2FA code is still missing. Entering credentials correctly and then supplying the TOTP code in a second step is not penalized.
+
+Once the window elapses, further attempts from that IP are allowed again.
 
 ## Reverse Proxy Considerations
 

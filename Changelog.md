@@ -4,6 +4,34 @@ This page tracks major updates to the Pathary Wiki documentation.
 
 ---
 
+## 2026-07-06 - Mandatory 2FA, Localization and Security Hardening
+
+### Security
+
+- **Mandatory 2FA** — 2FA is now required for every account and can no longer be disabled. Users without 2FA are forced to `Profile → Security` after login until they set it up. The disable endpoints (`POST /profile/security/totp/disable` and the legacy path) return HTTP 403.
+- **Re-initialize on a new device** — Users can move 2FA to a new device ("Set up on a new device") by re-entering their current password; the old TOTP configuration is replaced.
+- **API 2FA enforcement** — `POST /api/authentication/token` rejects users without 2FA configured (HTTP 403, `TwoFactorSetupRequired`); users with 2FA continue to pass a TOTP or recovery code.
+- **Login rate limiting / brute-force protection** — Per client IP: after 10 failed attempts within 15 minutes, further attempts return HTTP 429 for the rest of the window. Persistent (DB-backed `login_attempts` table). Successful logins and `MissingTotpCode` do not count as failures.
+- **SMTP password encrypted at rest** — The SMTP password is now stored AES-256-CBC encrypted (same as OAuth secrets) when an encryption key is configured; plain-text fallback otherwise, with existing values encrypted on next save.
+
+### Frontend and UI
+
+- **German/English UI** — The interface is now available in German and English. Language is chosen under `Profile → Profile tab → Language`, stored per user (`user.language`), and persists across sessions and devices. Default is German.
+- **Redesigned home page** — New landing page plus an app-wide visual refresh (neutral grayscale, gold accent, Geist font, dark default with light toggle).
+
+### Bug Fixes
+
+- Fixed an issue where incomplete OMDb responses could overwrite stored IMDb / Rotten Tomatoes ratings with NULL.
+
+### Pages Updated
+
+- **Two-Factor-Authentication.md** — Mandatory 2FA, "Set up on a new device", API enforcement, corrected routes table.
+- **Authentication-and-Sessions.md** — Mandatory 2FA note, corrected disable route, new login rate-limiting section.
+- **Password-Policy-and-Security.md** — Rewrote Failed Login Protection (10/15min per IP, HTTP 429, persistent), added SMTP password encryption note.
+- **Frontend-and-UI.md** — Added Language/Localization and Home Page / Design Refresh sections.
+
+---
+
 ## 2025-12-22 - Security and UI Update
 
 **Covers main repository commits**: `ca155ec4` through `d8bd95c3` (2025-12-14 to 2025-12-22)

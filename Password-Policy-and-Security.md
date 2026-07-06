@@ -146,6 +146,16 @@ As of PHP 8.0+, `PASSWORD_DEFAULT` uses **bcrypt** with a cost factor of 10.
 - Hashes are stored in the `user.password` column as `VARCHAR(255)`
 - Password verification uses `password_verify()` with timing-attack resistance
 
+## SMTP Password Storage
+
+The SMTP password used for outgoing email is stored **encrypted at rest** in the database using **AES-256-CBC** — the same encryption applied to OAuth client secrets.
+
+- Encryption is applied when an application encryption key is configured.
+- If no encryption key is configured, Pathary falls back to storing the SMTP password in plain text.
+- Existing plain-text SMTP passwords are automatically encrypted the next time the SMTP settings are saved (provided a key is configured).
+
+See [OAuth and Email Setup](OAuth-Email-Setup) for SMTP configuration.
+
 ## Changing Your Password
 
 ### Via Web Interface
@@ -218,15 +228,19 @@ If PHP version is upgraded and `PASSWORD_DEFAULT` changes (e.g., to Argon2), exi
 
 ## Failed Login Protection
 
-Pathary includes rate limiting for login attempts:
+Pathary rate-limits the login/token endpoint (`POST /api/authentication/token`) per client IP address to defend against brute-force attacks:
 
-| Threshold | Lockout Duration |
-|-----------|-----------------|
-| 5 failed attempts | 15 minutes |
+| Threshold | Window | Response |
+|-----------|--------|----------|
+| 10 failed attempts | 15 minutes | HTTP 429 (Too Many Requests) for the rest of the window |
 
-**File**: `src/Domain/User/Service/Authentication.php`
+Properties:
 
-Failed attempts are tracked per email address and reset upon successful login.
+- **Per client IP address** (not per email).
+- **Persistent** — attempts are stored in the `login_attempts` database table, so the limit cannot be bypassed by discarding the session or clearing cookies.
+- **Only genuine failures count.** Successful logins and `MissingTotpCode` (correct password, 2FA code not yet entered) are **not** counted as failed attempts.
+
+See [Authentication and Sessions → Login Rate Limiting](Authentication-and-Sessions#login-rate-limiting-brute-force-protection) for the full flow.
 
 ## Related Pages
 

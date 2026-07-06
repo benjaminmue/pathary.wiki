@@ -2,6 +2,8 @@
 
 Pathary provides comprehensive Two-Factor Authentication using Time-based One-Time Passwords (TOTP), along with recovery codes and trusted device management.
 
+> **2FA is mandatory.** Every account must have 2FA configured. It cannot be turned off, and users without 2FA are forced to set it up before they can use the application. See [Mandatory 2FA](#mandatory-2fa) below.
+
 ## Overview
 
 Pathary's 2FA system includes:
@@ -11,6 +13,8 @@ Pathary's 2FA system includes:
 - **Security Audit Log** - Track all security events
 
 ## Enabling 2FA
+
+2FA is required for all accounts. If you log in without 2FA configured, Pathary redirects you to `Profile → Security` (`/profile/security`) and keeps you there until you complete the setup below. You cannot skip this step.
 
 ### Step 1: Navigate to Security Settings
 
@@ -288,23 +292,45 @@ if ($totpUri !== null) {
 }
 ```
 
-## Disabling 2FA
+## Mandatory 2FA
 
-To disable 2FA:
+2FA is mandatory and **cannot be disabled**. There is no option to turn 2FA off once it is enabled, and accounts are not allowed to exist without it.
+
+- Users who log in without 2FA configured are redirected to `Profile → Security` (`/profile/security`) and blocked from using the rest of the application until they finish setup.
+- The disable endpoints are blocked: `POST /profile/security/totp/disable` (and the legacy disable path) return **HTTP 403 Forbidden**.
+- 2FA is also enforced at the API layer — see [API Token and 2FA Enforcement](#api-token-and-2fa-enforcement).
+
+If you lose access to your authenticator app, use a [recovery code](#recovery-codes) to log in, or re-initialize 2FA on a new device (below). The correct action is never to disable 2FA, but to move it to a device you control.
+
+## Set Up on a New Device
+
+If you replace your phone or lose your authenticator app, you can re-initialize 2FA on a new device. This replaces the existing TOTP configuration with a new one — it does **not** disable 2FA.
 
 ```
-Profile → Security Tab → Two-Factor Authentication section → Disable 2FA
+Profile → Security Tab → Two-Factor Authentication section → Set up on a new device
 ```
 
-**Route**: `POST /profile/security/totp/disable`
+Steps:
+1. Click "Set up on a new device"
+2. Enter your **current account password** to confirm your identity
+3. A new QR code is generated and the previous TOTP secret is replaced
+4. Scan the new QR code with your authenticator app and verify a code to complete the switch
 
 **Effects**:
-- TOTP secret is removed
-- All recovery codes are deleted
-- All trusted devices are revoked
-- Audit log entry is created
+- The old TOTP configuration is invalidated and replaced by the new one
+- New recovery codes are issued as part of the re-initialization
+- An audit log entry is created
 
-**File**: `src/HttpController/Web/ProfileSecurityController.php:disableTotp()`
+Because 2FA is never actually turned off during this flow, your account remains protected throughout.
+
+## API Token and 2FA Enforcement
+
+The API token endpoint `POST /api/authentication/token` enforces 2FA as well:
+
+- A user **without** 2FA configured cannot obtain an API token. The endpoint returns **HTTP 403 Forbidden** with the error `TwoFactorSetupRequired`. Such users must first log in via the web interface and complete 2FA setup.
+- A user **with** 2FA configured authenticates as before, by supplying a valid TOTP code or a recovery code alongside their email and password.
+
+This means API access always requires an account that has completed 2FA setup — there is no way to bypass 2FA by using the API instead of the web login.
 
 ## Template Files
 
@@ -319,9 +345,9 @@ Profile → Security Tab → Two-Factor Authentication section → Disable 2FA
 
 | Method | Route | Purpose |
 |--------|-------|---------|
-| POST | `/profile/security/totp/enable` | Generate TOTP QR code |
+| POST | `/profile/security/totp/enable` | Generate TOTP QR code (also used for "Set up on a new device", requires current password) |
 | POST | `/profile/security/totp/verify` | Verify and save TOTP |
-| POST | `/profile/security/totp/disable` | Disable 2FA |
+| POST | `/profile/security/totp/disable` | Blocked — 2FA is mandatory; returns **HTTP 403** (legacy disable path also returns 403) |
 | POST | `/profile/security/recovery-codes/regenerate` | Regenerate recovery codes |
 | POST | `/profile/security/trusted-devices/{deviceId}/revoke` | Revoke single device |
 | POST | `/profile/security/trusted-devices/revoke-all` | Revoke all devices |

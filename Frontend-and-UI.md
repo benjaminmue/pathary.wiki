@@ -140,6 +140,29 @@ The theme can be dynamically set per-user or globally.
 }
 ```
 
+## Language / Localization
+
+The interface is available in **German** and **English**.
+
+| Aspect | Value |
+|--------|-------|
+| Available languages | `de` (Deutsch), `en` (English) |
+| Default language | German (`de`) |
+| Where to switch | `Profile → Profile tab → Language` (DE/EN toggle) |
+| Where it's stored | Per user, in the `user.language` field |
+| Persistence | Follows the account across sessions and devices |
+| Not logged in | Visitors see the default language |
+
+The user's language choice is saved to their account, so it applies on every device they log in from. Translation catalogs live under `resources/translations/` (one catalog per language).
+
+## Home Page and Design Refresh
+
+The public home/landing page was redesigned, alongside an application-wide visual refresh:
+
+- **Neutral grayscale** base palette with a **gold accent**.
+- **Geist** as the primary typeface.
+- **Dark theme by default**, with a light-mode toggle (built on Bootstrap's `data-bs-theme`, see [Dark Mode](#dark-mode)).
+
 ## Navbar
 
 ### Authenticated Navbar
