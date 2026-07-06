@@ -36,6 +36,50 @@ Key fields:
 | `runtime` | int | Duration in minutes |
 | `tmdb_poster_path` | string | TMDB poster URL path |
 | `poster_path` | string | Cached local poster path |
+| `budget` | bigint | Production budget (from TMDB) |
+| `revenue` | bigint | Box-office revenue (from TMDB) |
+| `status` | string | TMDB release status (e.g. `Released`) |
+| `original_title` | string | Original language title |
+
+## TMDB Facts (budget, revenue, status, original title)
+
+Four additional TMDB fields are stored on the `movie` table and shown on the
+[movie detail page](Frontend-and-UI#movie-detail-page) in a TMDB facts grid:
+
+| Field | Column | Notes |
+|-------|--------|-------|
+| Budget | `budget` (bigint) | Displayed in millions (e.g. `$23.0 Mio.`) |
+| Revenue | `revenue` (bigint) | Displayed in millions |
+| Status | `status` (varchar 40) | Localized on display (e.g. `Released` → "Veröffentlicht") |
+| Original title | `original_title` (varchar 512) | Shown only when it differs from the displayed title |
+
+### Behaviour on the detail page
+
+The TMDB facts grid always shows **Status**, **Budget**, **Revenue**,
+**Production** and **Country**. When a value is missing, the fact is still shown
+with a "Not available" hint rather than being hidden. The original title is
+shown only when it differs from the displayed title.
+
+### Migration
+
+The columns are added by migration `20260706190000_add_movie_tmdb_facts`
+(both `mysql` and `sqlite`):
+
+- `budget` — bigint
+- `revenue` — bigint
+- `status` — varchar(40)
+- `original_title` — varchar(512)
+
+### Populating existing movies
+
+New movies pick up the facts automatically during the TMDB sync: the
+`TmdbMovie` DTO parses them and `SyncMovie` writes them via
+`MovieRepository::updateDetails`. **Existing movies stay empty until they are
+re-synced**, because the columns are only backfilled on the next sync:
+
+```bash
+docker exec pathary-app php bin/console.php tmdb:movie:sync --hours=0
+```
 
 ## TMDB Search
 
@@ -150,6 +194,7 @@ public function refreshTmdbData(Request $request) : Response
 
 Updates:
 - Basic metadata (title, overview, runtime)
+- TMDB facts (budget, revenue, status, original title) — see [TMDB Facts](#tmdb-facts-budget-revenue-status-original-title)
 - Cast and crew
 - Genres
 - Production companies

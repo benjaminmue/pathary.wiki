@@ -30,6 +30,7 @@ return function (FastRoute\RouteCollector $routeCollector) {
 | GET | `/landing` | `LandingPageController::render` | First-run setup |
 | GET | `/create-user` | `CreateUserController::renderPage` | Registration form |
 | GET | `/docs/api` | `OpenApiController::renderPage` | API documentation |
+| GET | `/faq` | `FaqController::render` | FAQ page (nav adapts to login state) |
 | GET | `/profile-images/{filename}` | `ProfileController::serveImage` | Serve profile images |
 
 ### Authenticated Routes (Login Required)
@@ -38,7 +39,7 @@ return function (FastRoute\RouteCollector $routeCollector) {
 |--------|------|------------|-------------|
 | POST | `/movie/{id}/rate` | `RateMovieController::rate` | Submit rating |
 | POST | `/movie/{id}/rate/delete` | `RateMovieController::deleteRating` | Delete rating |
-| GET | `/search` | `SearchController::search` | Search movies |
+| GET | `/search` | `SearchController::search` | Unified search (library + TMDB in one step) |
 | GET | `/movies` | `AllMoviesController::index` | All movies page |
 | GET | `/profile` | `ProfileController::show` | User profile |
 | POST | `/profile` | `ProfileController::update` | Update profile |
@@ -132,8 +133,9 @@ $routes->add('POST', '/settings/server/general',
 | `ProfileController` | User profile management |
 | `DashboardController` | User dashboard |
 | `HistoryController` | Watch history |
-| `SearchController` | Movie search |
+| `SearchController` | Unified search (library + TMDB) |
 | `TmdbMovieController` | TMDB movie preview/add |
+| `FaqController` | Public FAQ page (`/faq`) |
 
 ### API Controllers (`src/HttpController/Api/`)
 

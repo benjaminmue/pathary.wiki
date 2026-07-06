@@ -18,6 +18,8 @@ Pathary uses a 1-7 popcorn scale instead of traditional 5 or 10-star ratings:
 
 Visual representation: 🍿🍿🍿🍿🍿🍿🍿
 
+The scale is also explained for end users on the [FAQ page](Frontend-and-UI#faq-page) (`/faq#popcorn`), reachable from the site footer and from the "?" help icon next to the community popcorn rating on the movie detail page.
+
 ## Rating Data Model
 
 ### Table: movie_user_rating

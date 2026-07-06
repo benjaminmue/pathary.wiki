@@ -35,7 +35,9 @@ templates/
 │   └── movie_grid.twig         # Movie poster grid
 └── public/                     # Public-facing pages
     ├── home.twig               # Home page
-    └── movie_detail.twig       # Movie detail page
+    ├── movie_detail.twig       # Movie detail page
+    ├── search.twig             # Unified search page
+    └── faq.twig                # FAQ page
 ```
 
 ## Base Layout
@@ -139,6 +141,15 @@ The theme can be dynamically set per-user or globally.
     --accent-purple: #6f2dbd;
 }
 ```
+
+### Scoped Design Tokens (`--pds-*`)
+
+Newer, redesigned pages (the movie detail page, the search page, the FAQ page)
+use a scoped set of `--pds-*` design tokens (surface, border, text, accent, radius,
+etc.) instead of hard-coded colors. The tokens are defined twice — once for light
+mode and once for dark mode — so a page adapts automatically to the active
+`data-bs-theme`. This keeps the card-based redesign consistent across pages and
+makes the light/dark variants easy to maintain.
 
 ## Language / Localization
 
@@ -295,20 +306,57 @@ Displays movies in a responsive grid:
 
 **File**: `templates/public/movie_detail.twig`
 
+The movie detail page was redesigned as a card-based layout built on the scoped
+`--pds-*` design tokens (see [Scoped Design Tokens](#scoped-design-tokens---pds-))
+with matching light and dark styling.
+
 Sections:
-1. **Hero**: Poster + basic info
-2. **Group Rating**: Average popcorn rating
-3. **Your Rating**: Rating form (authenticated users)
-4. **Individual Ratings**: All user ratings
-5. **Cast & Crew**: Actor/director list
+1. **Hero**: Blurred poster backdrop, poster, title, meta line
+   ("year · runtime · language · director"), genre pills, tagline, overview,
+   popcorn rating, and external rating badges (TMDB, IMDb, Rotten Tomatoes).
+2. **TMDB Facts Grid**: Status, budget, revenue, production, country, and the
+   original title. See [Movies and TMDB](Movies-and-TMDB) for the underlying
+   fields.
+3. **Cast Carousel**: Horizontally scrollable cast list.
+4. **Your Rating**: Rating form (authenticated users).
+5. **Community Ratings**: All user ratings, with a "?" help icon next to the
+   community popcorn rating that links to `/faq#popcorn`.
 
 ### Inline Styles
 
-The movie detail page includes extensive inline CSS for:
-- Hero layout
+The movie detail page includes extensive inline CSS (based on the `--pds-*`
+tokens) for:
+- Hero layout and backdrop
+- TMDB facts grid and cast carousel
 - Rating cards
 - Form styling
 - Responsive design
+
+## Search Page
+
+**File**: `templates/public/search.twig`
+
+The search page is a **unified search**: every query searches your library and
+TMDB in a single step and shows both results at once, replacing the previous
+either/or behaviour and its toggle button.
+
+- **Two sections**: "Your library" (matches from movies already added) and
+  "From TMDB" (matches from TMDB).
+- TMDB results that are already in the library are filtered out.
+- Library cards link to `/movie/{id}`; TMDB cards offer a "+ Import" action
+  linking to `/tmdb/movie/{id}`.
+- Uniform cropped poster tiles on a responsive, card-based grid using the
+  `--pds-*` design tokens.
+
+## FAQ Page
+
+**File**: `templates/public/faq.twig`
+
+A public FAQ page served at `/faq` (see [Routing and Controllers](Routing-and-Controllers)).
+The navigation adapts to the login state. The first entry explains the 1–7
+popcorn rating scale (see [Ratings and Comments](Ratings-and-Comments)). A link
+to the FAQ is present in the site footer, and the community popcorn rating on the
+movie detail page links to the popcorn section via `/faq#popcorn`.
 
 ## Rating Widget
 

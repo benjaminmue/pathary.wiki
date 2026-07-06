@@ -4,6 +4,27 @@ This page tracks major updates to the Pathary Wiki documentation.
 
 ---
 
+## 0.7.1 - 2026-07-06 - Movie Detail Redesign, TMDB Facts, FAQ and Unified Search
+
+### Frontend and UI
+
+- **Redesigned movie detail page** — A card-based layout with a hero section (blurred poster backdrop, poster, title, meta line "year · runtime · language · director", genre pills, tagline, overview, popcorn rating, and external rating badges for TMDB, IMDb and Rotten Tomatoes), a TMDB facts grid, a cast carousel, the rating form, and community ratings. Built on scoped `--pds-*` design tokens with matching light and dark styling.
+- **Unified search page** — Every query now searches your library and TMDB in one step and shows both sections at once ("Your library" and "From TMDB"), replacing the previous either/or toggle. TMDB results that are already in your library are hidden. Library cards open the movie; TMDB cards offer a "+ Import" action. Uniform cropped poster tiles on a responsive, card-based grid.
+- **FAQ page** — New `/faq` page reachable from the site footer. The first entry explains the 1–7 popcorn rating scale (1 Catastrophic … 7 Masterpiece). A "?" help icon next to the community popcorn rating on the movie detail page links straight to `/faq#popcorn`.
+
+### Movies and TMDB
+
+- **New TMDB facts** — Movies now store and display budget, revenue, status and original title. The movie detail page shows a TMDB facts grid that always lists Status, Budget, Revenue, Production and Country (with a "Not available" hint when a value is missing); the original title appears only when it differs from the displayed title. Budget and revenue are shown in millions, and the status is localized. Existing movies pick up the new facts after a re-sync (`php bin/console.php tmdb:movie:sync --hours=0`).
+
+### Pages Updated
+
+- **Frontend-and-UI.md** — Documented the FAQ page, the redesigned movie detail and search pages, and the `--pds-*` token-based redesign approach.
+- **Movies-and-TMDB.md** — Documented the four new TMDB fields, the migration, and the re-sync requirement for existing movies.
+- **Routing-and-Controllers.md** — Added the `GET /faq` route and `FaqController`, plus the updated search behaviour.
+- **Ratings-and-Comments.md** — Cross-referenced the new FAQ popcorn-scale entry.
+
+---
+
 ## 2026-07-06 - Mandatory 2FA, Localization and Security Hardening
 
 ### Security
