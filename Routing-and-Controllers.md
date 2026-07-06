@@ -30,7 +30,7 @@ return function (FastRoute\RouteCollector $routeCollector) {
 | GET | `/landing` | `LandingPageController::render` | First-run setup |
 | GET | `/create-user` | `CreateUserController::renderPage` | Registration form |
 | GET | `/docs/api` | `OpenApiController::renderPage` | API documentation |
-| GET | `/faq` | `FaqController::render` | FAQ page (nav adapts to login state) |
+| GET | `/faq` | `FaqController::show` | FAQ page (nav adapts to login state) |
 | GET | `/profile-images/{filename}` | `ProfileController::serveImage` | Serve profile images |
 
 ### Authenticated Routes (Login Required)
