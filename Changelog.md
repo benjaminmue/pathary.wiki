@@ -4,6 +4,24 @@ This page tracks major updates to the Pathary Wiki documentation.
 
 ---
 
+## 0.7.2 - 2026-07-07 - Admin Panel Redesign and Security Event Export
+
+### Frontend and UI
+
+- **Redesigned admin panel** — The whole admin area (shell plus all five tabs: Movies, Users, Server, Integrations, Events) now uses the scoped `--pds-*` design tokens with matching light and dark styling. Consistent cards, inputs and buttons across every tab; the tab bar uses short localized labels and an "Admin" header. Modals sit below the fixed navbar and share the same dark, token-based styling. All existing functionality is preserved.
+- **Consistent button sizing** — Action buttons across every admin page share one compact size, matching the OAuth buttons on the Server tab.
+
+### Security
+
+- **Export security events** — The `Admin → Events` tab now has an **Export** button. It downloads the currently filtered events (event type, search term and the From / To date range) as a JSON file (`pathary-events-YYYY-MM-DD.json`), returning the full filtered set — capped at 10,000 rows — rather than just the current page. Use it to archive the audit log or hand a scoped time range to an incident review.
+- **Event details** — Each event row can be expanded to a details view that includes a read-only raw JSON field for copy/paste. Timestamps are shown as `DD.MM.YYYY HH:MM:SS`.
+
+### Pages Updated
+
+- **Password-Policy-and-Security.md** — Added a "Security Audit Log (Admin)" section documenting the events tab, its filters, the details view and the JSON export endpoint.
+
+---
+
 ## 0.7.1 - 2026-07-06 - Movie Detail Redesign, TMDB Facts, FAQ and Unified Search
 
 ### Frontend and UI

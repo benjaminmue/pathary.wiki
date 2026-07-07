@@ -242,6 +242,35 @@ Properties:
 
 See [Authentication and Sessions → Login Rate Limiting](Authentication-and-Sessions#login-rate-limiting-brute-force-protection) for the full flow.
 
+## Security Audit Log (Admin)
+
+Security-relevant actions — logins, logouts, failed logins, password changes, 2FA enable/disable, user create/update/delete, welcome-email sends — are recorded as audit events. Admins review them in the admin panel.
+
+**Route**: `Admin → Events` (`/admin/events`)
+
+### Filtering
+
+The events tab filters the log so you can narrow down to what you need:
+
+| Filter | Description |
+|--------|-------------|
+| **Event type** | Restrict to a single event type (e.g. `login_failed`, `user_deleted`). |
+| **Search** | Free-text match across event type, IP address, user agent and metadata. |
+| **From / To** | Date range — only events within the selected period are shown. |
+
+Each row can be expanded via **Details**, which shows the full event including a read-only raw JSON field for copy/paste.
+
+### Exporting events
+
+The **Export** button downloads the currently filtered events as a JSON file. The export uses the same filter selection as the table — the event type, search term and the **From / To** date range — so you pick the time range with the same date fields, then export exactly the matching events.
+
+- **Endpoint**: `GET /api/admin/events/export` (admin-only)
+- **Format**: JSON, downloaded as `pathary-events-YYYY-MM-DD.json`
+- **Contents**: `exported_at` timestamp, the applied `filters`, `count` / `total_matching`, and the `events` array
+- The export returns the full filtered set (not just the current page), capped at 10,000 rows.
+
+Use this to archive the audit log periodically or to hand a scoped time range to an incident review.
+
 ## Related Pages
 
 - [Two-Factor Authentication](Two-Factor-Authentication) - TOTP, recovery codes, trusted devices
