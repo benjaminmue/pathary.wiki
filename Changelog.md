@@ -4,6 +4,17 @@ This page tracks major updates to the Pathary Wiki documentation.
 
 ---
 
+## 0.7.3 & 0.7.4 - 2026-07-08 - Automated IMDb / Rotten Tomatoes Rating Sync Fixed
+
+### Bug Fixes
+
+- **Scheduled sync now updates IMDb + Rotten Tomatoes ratings.** The nightly `sync:scheduled` cron job (TMDB metadata + OMDb ratings) silently did nothing, so IMDb and Rotten Tomatoes ratings never appeared on movie detail pages. Two stacked bugs in the cron path:
+  - **Empty environment (0.7.3).** cron runs jobs with a scrubbed environment, so the container's runtime variables (database credentials, TMDB / OMDb API keys, encryption key) never reached the sync. It fell back to an empty SQLite database and touched no real movies. Fixed by snapshotting the environment at container start and restoring it in the cron job.
+  - **Wrong PHP path (0.7.4).** The cron wrapper called `/usr/bin/php`, which only exists in the development image; the production image installs php under `/usr/local/bin/php`, so every run died with exit 127. Fixed by resolving the php binary via `PATH` instead of hardcoding it.
+- After the fix, ratings sync automatically every night (movies not updated in 7+ days, up to 1000 per day) and the IMDb / Rotten Tomatoes badges appear alongside TMDB on the movie detail page. Requires the OMDb API key to be configured under `Admin → Server`.
+
+---
+
 ## 0.7.2 - 2026-07-07 - Admin Panel Redesign and Security Event Export
 
 ### Frontend and UI
